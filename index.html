@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- The hash pins the inline script below; npm test prints the new value when that script changes. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-j4BLMOsD5CP3MvONaCdGNa3kxxGHOT91qNyaiL/7m5I=' https://static.cloudflareinsights.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QX: Universal Visual Language for Identity and Provenance</title>
   <meta name="description" content="QX is a universal visual language for identity, authentication and AI-readable provenance: an open-source round code any phone camera opens, no app needed." />
@@ -13,7 +15,12 @@
   <meta property="og:title" content="QX: A universal visual language for identity, authentication and AI-readable provenance" />
   <meta property="og:description" content="An open-source round code any phone camera opens, no app needed. Issuers can sign it, and each page publishes a record people and AI agents can read." />
   <meta property="og:url" content="https://qx.tapinhere.com/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://qx.tapinhere.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A round QX code beside the words: any phone camera opens it" />
+  <meta name="twitter:image" content="https://qx.tapinhere.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="QX: A universal visual language for identity, authentication and AI-readable provenance" />
   <meta name="twitter:description" content="An open-source round code any phone camera opens, no app needed. Issuers can sign it, and each page publishes a record people and AI agents can read." />
   <script type="application/ld+json">
@@ -50,16 +57,15 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       min-height: 100vh;
       padding: 18px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
     }
+    body, main { display: flex; flex-direction: column; gap: 16px; }
 
     header {
       display: flex;
@@ -91,7 +97,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 390px 1fr 390px;
+      grid-template-columns: minmax(0, 390px) minmax(0, 1fr) minmax(0, 390px);
       gap: 18px;
       align-items: start;
     }
@@ -153,7 +159,10 @@
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
-      padding: 2px 0;
+      min-height: 24px;
+      color: var(--text);
+      font-weight: 400;
+      cursor: pointer;
     }
     input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
 
@@ -319,6 +328,7 @@
 </head>
 <body>
 
+  <main>
   <section class="landing" id="top" aria-label="About QX">
     <nav aria-label="Main">
       <span class="badge">QX</span>
@@ -463,10 +473,10 @@
           <option value="5">Services</option>
         </select>
       </div>
-      <div class="toggle-row">
+      <label class="toggle-row">
         <span>Safety notice on this item (readers show it first)</span>
         <input type="checkbox" id="qx-safety" />
-      </div>
+      </label>
       <div class="control-group">
         <label for="qx-digest">
           Content digest (10 hex, optional: first 5 bytes of SHA-256 of the item's entity.json)
@@ -480,7 +490,7 @@
           <span class="val" id="lifecycle-status">Not included</span>
         </label>
         <input type="text" id="qx-lifecycle" autocomplete="off" spellcheck="false" placeholder="e.g. 2Y-W@P, 1Y-G@P, 6M-O" />
-        <input type="text" id="qx-lc-dates" autocomplete="off" spellcheck="false" placeholder="Event dates, e.g. P=2026-11-03, M=2026-09-01 (M P A O I D)" style="margin-top:6px" />
+        <input type="text" id="qx-lc-dates" aria-label="Lifecycle event dates" autocomplete="off" spellcheck="false" placeholder="Event dates, e.g. P=2026-11-03, M=2026-09-01 (M P A O I D)" style="margin-top:6px" />
       </div>
 
       <div class="card-title" style="margin-top: 2px;">
@@ -501,10 +511,10 @@
         <button id="btn-toggle-live">Live Tick: OFF</button>
       </div>
 
-      <div class="toggle-row">
+      <label class="toggle-row">
         <span>Highlight 48 Chrono-Spokes in Violet (Preview Only)</span>
         <input type="checkbox" id="chk-color-chrono" checked />
-      </div>
+      </label>
 
       <div class="control-group">
         <label for="gps-coords">
@@ -529,10 +539,10 @@
         <button id="btn-key-generate">Generate Key</button>
         <button id="btn-key-clear">Clear Key</button>
       </div>
-      <div class="toggle-row">
+      <label class="toggle-row">
         <span>Show Key</span>
         <input type="checkbox" id="chk-show-key" />
-      </div>
+      </label>
 
       <div class="card-title" style="margin-top: 2px;">3. Visual Camouflage &amp; Geometry</div>
 
@@ -544,10 +554,10 @@
         <input type="range" id="dot-scale" min="0.28" max="0.46" step="0.01" value="0.37" />
       </div>
 
-      <div class="toggle-row">
+      <label class="toggle-row">
         <span>Show Central Ambivert "QX" Emblem Overlay</span>
         <input type="checkbox" id="chk-emblem" checked />
-      </div>
+      </label>
       <div class="control-group">
         <label for="logo-file">
           Center Logo (PNG / JPG / SVG / WebP, max 2 MB)
@@ -557,10 +567,10 @@
         <button id="btn-clear-logo">Remove Logo</button>
         <div class="subtitle" id="center-note"></div>
       </div>
-      <div class="toggle-row">
+      <label class="toggle-row">
         <span>Show 16n Harmonic Sector &amp; Crescent Guides</span>
         <input type="checkbox" id="chk-guides" />
-      </div>
+      </label>
 
       <div class="btn-row" style="margin-top: 2px;">
         <button id="btn-scratch-slash">Simulate Heavy Slash (18B)</button>
@@ -604,7 +614,7 @@
       </div>
 
       <div id="polar-status" class="status-pill status-ok">
-        <span>Outer QX-HD Polar (80 Bytes)</span>
+        <span id="polar-label">Outer QX-HD Polar (152 Bytes)</span>
         <span id="polar-status-text">152/152 BYTES INTACT</span>
       </div>
 
@@ -614,27 +624,27 @@
           <span class="val" id="lifecycle-auth"></span>
         </label>
         <div id="lifecycle-rows"></div>
-        <label for="lc-today" style="margin-top:6px"><span>Reader date and Expiring Soon threshold (days)</span></label>
+        <label for="lc-today" style="margin-top:6px"><span>Reader date, and Expiring Soon threshold in days</span></label>
         <input type="date" id="lc-today" style="width:48%" />
-        <input type="number" id="lc-soon" min="0" max="3650" value="30" style="width:48%" />
+        <input type="number" id="lc-soon" aria-label="Expiring Soon threshold in days" min="0" max="3650" value="30" style="width:48%" />
       </div>
 
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">Chrono-Spoke Payload</div>
-          <div class="stat-value" id="stat-chrono-bits">48 Bits (36b Sec + 8b CRC)</div>
+          <div class="stat-value" id="stat-chrono-bits">48 Bits (36b Sec + 8b CRC + 4b Sync)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Outer Polar Capacity</div>
-          <div class="stat-value">80 B (48 Data + 32 RS)</div>
+          <div class="stat-value" id="stat-capacity">152 B (104 Data + 48 RS)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Prime Interleave Stride</div>
-          <div class="stat-value">23 mod 80</div>
+          <div class="stat-value" id="stat-stride">37 mod 152</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">RS Bytes Corrected (Max 16)</div>
-          <div class="stat-value" id="stat-budget">0</div>
+          <div class="stat-label">RS Bytes Corrected</div>
+          <div class="stat-value" id="stat-budget">0 / 24</div>
         </div>
       </div>
 
@@ -648,15 +658,17 @@
       <div class="control-group">
         <label>
           <span>Outer Polar Codeword Map, 152 B (184 B with lifecycle). Click sectors to scratch</span>
-          <span class="val">48B Data + 32B RS</span>
+          <span class="val" id="codeword-split">104B Data + 48B RS</span>
         </label>
         <div class="hex-dump" id="codeword-dump"></div>
       </div>
     </div>
   </div>
 
+  </main>
+
   <footer class="site-foot">
-    <p>QX is open source under the <a href="https://github.com/SangramChavan/qx/blob/main/LICENSE" rel="noopener">MIT licence</a>. The studio runs entirely in your browser: nothing is uploaded, and an issuer key you type stays in page memory and is never written into a downloaded file.</p>
+    <p>QX is open source under the <a href="https://github.com/SangramChavan/qx/blob/main/LICENSE" rel="noopener">MIT licence</a>. The studio runs entirely in your browser: nothing you enter is uploaded, and an issuer key you type stays in page memory and is never written into a downloaded file. This page uses Cloudflare Web Analytics to measure visits and page speed.</p>
     <p><a href="#top">Back to top</a> &middot; <a href="https://github.com/SangramChavan/qx" rel="noopener">Source and issues on GitHub</a></p>
   </footer>
 
@@ -1725,6 +1737,10 @@ const ui = {
   polarStatusText: document.getElementById("polar-status-text"),
   crcBadge: document.getElementById("crc-badge"),
   statBudget: document.getElementById("stat-budget"),
+  polarLabel: document.getElementById("polar-label"),
+  statCapacity: document.getElementById("stat-capacity"),
+  statStride: document.getElementById("stat-stride"),
+  codewordSplit: document.getElementById("codeword-split"),
   chronoBitDump: document.getElementById("chrono-bit-dump"),
   codewordDump: document.getElementById("codeword-dump"),
   btnToggleLive: document.getElementById("btn-toggle-live"),
@@ -1968,7 +1984,12 @@ async function renderApp() {
 
   // Polar status comes from actually decoding the (possibly scratched) bytes, not from the encoder's state
   const dec = polarState.decode;
-  ui.statBudget.textContent = dec.ok ? `${dec.corrected} / ${(polarState.n - polarState.k) / 2}` : "FAILED";
+  const { n, k } = polarState;
+  ui.polarLabel.textContent = `Outer QX-HD Polar (${n} Bytes)`;
+  ui.statCapacity.textContent = `${n} B (${k} Data + ${n - k} RS)`;
+  ui.statStride.textContent = `${chronoEngine.stride} mod ${n}`;
+  ui.codewordSplit.textContent = `${k}B Data + ${n - k}B RS`;
+  ui.statBudget.textContent = dec.ok ? `${dec.corrected} / ${(n - k) / 2}` : "FAILED";
 
   // GPS round-trips within one quantization step
   const gpsMatch = dec.ok && (gps

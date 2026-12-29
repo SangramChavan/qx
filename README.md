@@ -90,7 +90,7 @@ await runSignatureSelfTest()  // RFC 8032 Ed25519 vector and tamper cases
 
 ## Privacy
 
-Pages make no network requests beyond loading their own files, and the ask box sends nothing anywhere. The studio runs entirely in your browser; an issuer key you type stays in page memory and is never written into a downloaded SVG.
+Item pages (`/e/<ID>/`) make no network requests beyond loading their own files, and the ask box sends nothing anywhere. The live homepage uses Cloudflare Web Analytics, which Cloudflare adds to the page, to measure visits and page speed; the security policy on item pages blocks it there. The studio runs entirely in your browser and uploads nothing you enter; an issuer key you type stays in page memory and is never written into a downloaded SVG.
 
 ## Licence
 
