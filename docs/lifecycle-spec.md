@@ -191,14 +191,14 @@ On 2026-11-03 a reader shows: Warranty 2 Years, Active, until 2028-11-03. Guaran
 
 ## 11. Known limitations
 
-- The studio is the only reader; there is no camera reader yet, and nothing has been printed and scanned. Phone cameras read only the QR core.
+- The `/read/` page reads the rings from a photo. It has been tested on simulated photos only; nothing has been printed and scanned. Phone cameras on their own read only the QR core.
 - A v8-only reader gives no "unknown layout" message for a v9 symbol, only "decode failed". The existing extension policy (reject on an unknown layout nibble) is not met for old readers, because v9 changes the codeword length and the nibble is unreachable. Readers should be updated before v9 symbols are printed.
 - Symbols with lifecycle data have 28 correctable bytes spread over 184, a slightly lower tolerance in percent than layout 8, and need the full outer ring area printed cleanly.
 - At most 7 records. Each (type, mode) pair can appear once, so two different warranties on one symbol are not possible.
 - Dates run from 2000-01-01 to 2179-06-06. Durations up to 16383 units.
 - Nothing proves a real-world claim is true or that a label is the original item.
 - No reference event can be "learned" after printing: a pending event stays pending unless the reader obtains the date from outside the symbol.
-- The studio checks signatures with the issuer key you type; a trust-list reader exists only as `verifyTrusted` / `lifecycleAuth`.
+- The studio checks signatures with the issuer key you type. The `/read/` page checks them against the public keys in `issuers.json`, which is empty until an issuer is added.
 
 ## 12. Affected files
 

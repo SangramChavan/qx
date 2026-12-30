@@ -293,7 +293,7 @@ export function planEntries(entries) {
   }
   const pages = entities.filter(isIndexable).map(e => `  <url>\n    <loc>${ORIGIN}/e/${e.id}/</loc>\n    <lastmod>${e.updated}</lastmod>\n  </url>`);
   const latest = entities.map(e => e.updated).sort().pop() || "2026-11-01";
-  files["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${ORIGIN}/</loc>\n    <lastmod>${latest}</lastmod>\n  </url>\n${pages.join("\n")}\n</urlset>\n`;
+  files["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${ORIGIN}/</loc>\n    <lastmod>${latest}</lastmod>\n  </url>\n  <url>\n    <loc>${ORIGIN}/read/</loc>\n  </url>\n${pages.join("\n")}\n</urlset>\n`;
   // Plain-text catalogue for AI agents. Only indexable items: private-by-default pages stay out of it, as they do the sitemap.
   const catalogue = entities.filter(isIndexable).sort((a, b) => a.id.localeCompare(b.id))
     .map(e => `- [${e.title}](${ORIGIN}/e/${e.id}/): ${e.type}. ${shorten(e.summary, 155)} Data: ${ORIGIN}/e/${e.id}/entity.json`);

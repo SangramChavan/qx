@@ -6,7 +6,7 @@ An open-source round code built on a standard QR core, by [Tap In Here](https://
 
 **Live:** https://qx.tapinhere.com (landing, demos and the studio that draws the symbols)
 
-> Status: draft specification and working prototype. Not a certified standard. Not yet scanned from printed labels with phones; tested with software decoders only.
+> Status: draft specification and working prototype. Not a certified standard. Not yet scanned from printed labels with phones; tested with software decoders and simulated photos only.
 
 ```
 scan  ->  instant context  ->  useful information  ->  ask when needed  ->  done
@@ -67,10 +67,26 @@ Lifecycle data (optional): warranty, guarantee, expiry, best-before, after-openi
 
 Limits of the symbol itself:
 
-- Phone cameras read only the QR core. Reading the rings needs a QX reader, which does not exist yet.
+- Phone cameras read only the QR core. The rings are read by the [reader page](#reading-the-rings).
 - A signature proves who issued a code, not that a label is the original. A photocopy of a valid code still verifies.
 - Smallest QR squares are 0.23-0.34 mm; print at 300 DPI or better.
 - The centre logo is capped at half of each block's error correction, so short URLs (V2-V3) show no logo. A standard `/e/<ID>/` address is a V3 code, so QX symbols for these pages carry no centre logo.
+
+## Reading the rings
+
+https://qx.tapinhere.com/read/ reads the rings from a photo, on the visitor's device: date, serial, location, lifecycle records and signature. It finds the QR core with [jsQR](https://github.com/cozmo/jsQR), refines the perspective on the two solid circles, then lets Reed-Solomon and the CRC-32 decide. A photo either reads exactly or is reported as unreadable.
+
+**Trusted issuers.** A signature counts only if its public key is in `issuers.json`. The list is empty, so today every signed code reads as "Signed, but not verified". To add an issuer, generate a key in the studio, keep the secret key private, and commit only the public key:
+
+```json
+{ "issuers": [{ "name": "Example Ltd", "publicKeyHex": "64 lower-case hex characters" }] }
+```
+
+Whoever can commit to this file decides who is trusted, so check an issuer's identity before adding it.
+
+**Printed test.** [docs/print-test.pdf](docs/print-test.pdf) has test codes at exact size and a results table. Print it at 100% scale.
+
+`node scripts/make-fixtures.mjs` and `node scripts/make-print-test.mjs` redraw the test images and the sheet (they need Chrome).
 
 ## Run locally
 
@@ -90,7 +106,7 @@ await runSignatureSelfTest()  // RFC 8032 Ed25519 vector and tamper cases
 
 ## Privacy
 
-Item pages (`/e/<ID>/`) make no network requests beyond loading their own files, and the ask box sends nothing anywhere. The live homepage uses Cloudflare Web Analytics, which Cloudflare adds to the page, to measure visits and page speed; the security policy on item pages blocks it there. The studio runs entirely in your browser and uploads nothing you enter; an issuer key you type stays in page memory and is never written into a downloaded SVG.
+Item pages (`/e/<ID>/`) and the reader (`/read/`) make no network requests beyond loading their own files; the ask box sends nothing anywhere, and a photo you read never leaves your device. The live homepage uses Cloudflare Web Analytics, which Cloudflare adds to the page, to measure visits and page speed; the security policy on item pages and the reader blocks it there. The studio runs entirely in your browser and uploads nothing you enter; an issuer key you type stays in page memory and is never written into a downloaded SVG.
 
 ## Licence
 

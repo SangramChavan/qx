@@ -1,0 +1,27 @@
+{
+  "size": 900,
+  "publicKeyHex": "aba05a4643877429309745bf1cd7f75b556728bac547cdb64003dbb4a89f3037",
+  "unixSec": 1793679695,
+  "cases": {
+    "v8-unsigned": {
+      "url": "https://qx.tapinhere.com/e/GD9GGWXP/",
+      "meta": "AMB-PUN-BATCH09",
+      "signed": false
+    },
+    "v8-signed": {
+      "url": "https://qx.tapinhere.com/e/GD9GGWXP/",
+      "meta": "SER-0001",
+      "signed": true
+    },
+    "v9-signed": {
+      "url": "https://qx.tapinhere.com/e/GD9GGWXP/",
+      "meta": "SER-0002",
+      "signed": true
+    },
+    "v6-core": {
+      "url": "https://example.com/items/a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2",
+      "meta": "LONG-URL",
+      "signed": true
+    }
+  }
+}
